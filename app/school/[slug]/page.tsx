@@ -1,17 +1,17 @@
-import { useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { School, MapPin, Phone, Mail, GraduationCap, Calendar, Bell } from 'lucide-react';
 
-export default function SchoolPublic() {
-  const { slug } = useParams();
+export default function SchoolPublicPage({ params }: { params: { slug: string } }) {
   const [school, setSchool] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchSchool = async () => {
       try {
-        const res = await axios.get(`/api/schools/${slug}`);
+        const res = await axios.get(`/api/schools/${params.slug}`);
         setSchool(res.data);
       } catch (err) {
         console.error(err);
@@ -20,7 +20,7 @@ export default function SchoolPublic() {
       }
     };
     fetchSchool();
-  }, [slug]);
+  }, [params.slug]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   if (!school) return <div className="min-h-screen flex items-center justify-center">School not found</div>;

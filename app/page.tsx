@@ -1,7 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { GraduationCap, School, Users, ShieldCheck, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
 
 export default function Home() {
   return (
@@ -15,18 +13,14 @@ export default function Home() {
           <span className="text-xl font-bold tracking-tight text-gray-900">SekolahKita</span>
         </div>
         <div className="flex gap-4">
-          <Link to="/login" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Login</Link>
-          <Link to="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all shadow-sm">Get Started</Link>
+          <Link href="/login" className="text-gray-600 hover:text-blue-600 font-medium transition-colors">Login</Link>
+          <Link href="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all shadow-sm">Get Started</Link>
         </div>
       </nav>
 
       {/* Hero Section */}
       <section className="py-20 px-6 max-w-7xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div>
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 tracking-tight">
             Digitalize Your <span className="text-blue-600">School</span> Experience
           </h1>
@@ -34,14 +28,14 @@ export default function Home() {
             The most comprehensive SaaS platform for Indonesian Senior High Schools. Manage students, teachers, grades, and schedules in one unified system.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/login" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all shadow-lg flex items-center gap-2 justify-center">
+            <Link href="/login" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all shadow-lg flex items-center gap-2 justify-center">
               Start Free Trial <ArrowRight className="w-5 h-5" />
             </Link>
             <a href="#features" className="bg-gray-100 text-gray-900 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-200 transition-all flex items-center gap-2 justify-center">
               View Features
             </a>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Features Section */}
@@ -91,13 +85,10 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
   return (
-    <motion.div
-      whileHover={{ y: -5 }}
-      className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all"
-    >
+    <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
       <div className="mb-6">{icon}</div>
       <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>
       <p className="text-gray-600 leading-relaxed">{description}</p>
-    </motion.div>
+    </div>
   );
 }

@@ -1,8 +1,19 @@
-import React from 'react';
-import { Users, GraduationCap, BookOpen, Calendar, TrendingUp, Bell, ArrowUpRight, Plus } from 'lucide-react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { Users, GraduationCap, BookOpen, Calendar, Bell, ArrowUpRight, Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 
-export default function AdminDashboard() {
+export default function DashboardPage() {
+  const [user, setUser] = useState<any>(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) setUser(JSON.parse(storedUser));
+  }, []);
+
+  if (!user) return null;
+
   const stats = [
     { label: 'Total Students', value: '450', icon: Users, color: 'blue', change: '+12%' },
     { label: 'Total Teachers', value: '32', icon: GraduationCap, color: 'green', change: '+2' },
@@ -15,8 +26,8 @@ export default function AdminDashboard() {
       {/* Welcome Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Admin Dashboard</h1>
-          <p className="text-gray-500 mt-1">Overview of your school's performance and activities.</p>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Dashboard Overview</h1>
+          <p className="text-gray-500 mt-1">Welcome back, {user.name}!</p>
         </div>
         <div className="flex gap-3">
           <button className="bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-xl font-semibold hover:bg-gray-50 transition-all flex items-center gap-2 shadow-sm">
@@ -41,7 +52,7 @@ export default function AdminDashboard() {
             className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all group"
           >
             <div className="flex justify-between items-start mb-4">
-              <div className={`p-3 rounded-xl bg-${stat.color}-50 text-${stat.color}-600 group-hover:scale-110 transition-transform`}>
+              <div className={`p-3 rounded-xl bg-blue-50 text-blue-600 group-hover:scale-110 transition-transform`}>
                 <stat.icon className="w-6 h-6" />
               </div>
               <span className={`text-xs font-bold px-2 py-1 rounded-full ${stat.change.startsWith('+') ? 'bg-green-50 text-green-600' : 'bg-gray-50 text-gray-500'}`}>
@@ -58,7 +69,7 @@ export default function AdminDashboard() {
         {/* Recent Students Table */}
         <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-50 flex justify-between items-center">
-            <h3 className="text-lg font-bold text-gray-900 tracking-tight">Recent Students</h3>
+            <h3 className="text-lg font-bold text-gray-900 tracking-tight">Recent Activity</h3>
             <button className="text-blue-600 text-sm font-bold hover:underline flex items-center gap-1">
               View All <ArrowUpRight className="w-4 h-4" />
             </button>
@@ -92,9 +103,6 @@ export default function AdminDashboard() {
               <NewsItem title="School Anniversary Celebration" date="1 day ago" />
               <NewsItem title="New Library Books Available" date="3 days ago" />
             </div>
-            <button className="w-full mt-6 py-3 border border-gray-200 rounded-xl text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm">
-              Manage News
-            </button>
           </div>
 
           <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-2xl text-white shadow-lg shadow-blue-100">

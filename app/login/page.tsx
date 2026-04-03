@@ -1,14 +1,17 @@
+'use client';
+
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { GraduationCap, Mail, Lock, Loader2, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 
-export default function Login({ setUser }: { setUser: (user: any) => void }) {
+export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,9 +19,8 @@ export default function Login({ setUser }: { setUser: (user: any) => void }) {
     setError('');
     try {
       const res = await axios.post('/api/auth/login', { email, password });
-      setUser(res.data.user);
       localStorage.setItem('user', JSON.stringify(res.data.user));
-      navigate('/dashboard');
+      router.push('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.error || 'Login failed. Please check your credentials.');
     } finally {
@@ -39,7 +41,7 @@ export default function Login({ setUser }: { setUser: (user: any) => void }) {
 
         <form onSubmit={handleLogin} className="p-8 space-y-6">
           {error && (
-            <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl flex items-center gap-3 text-sm animate-in fade-in slide-in-from-top-2">
+            <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl flex items-center gap-3 text-sm">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
               <p>{error}</p>
             </div>
@@ -84,7 +86,7 @@ export default function Login({ setUser }: { setUser: (user: any) => void }) {
           </button>
 
           <div className="text-center">
-            <Link to="/" className="text-sm text-gray-500 hover:text-blue-600 transition-colors">
+            <Link href="/" className="text-sm text-gray-500 hover:text-blue-600 transition-colors">
               Back to Home
             </Link>
           </div>
