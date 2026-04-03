@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model School {
+  id            String         @id @default(cuid())
+  name          String
+  slug          String         @unique
+  address       String?
+  phone         String?
+  email         String?
+  vision        String?
+  mission       String?
+  logoUrl       String?
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  users         User[]
+  students      Student[]
+  teachers      Teacher[]
+  classes       Class[]
+  subjects      Subject[]
+  news          News[]
+  announcements Announcement[]
+  schedules     Schedule[]
+  grades        Grade[]
+  subscription  Subscription?
+  auditLogs     AuditLog[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   // superadmin, school_admin, teacher, student
+  schoolId  String?
+  school    School?  @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  teacher   Teacher?
+  student   Student?
+}
+
+model Teacher {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id])
+  schoolId  String
+  school    School     @relation(fields: [schoolId], references: [id])
+  nip       String?    @unique
+  schedules Schedule[]
+  classes   Class[]    @relation("ClassTeacher")
+}
+
+model Student {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  nisn      String?  @unique
+  classId   String?
+  class     Class?   @relation(fields: [classId], references: [id])
+  grades    Grade[]
+}
+
+model Class {
+  id        String     @id @default(cuid())
+  name      String
+  schoolId  String
+  school    School     @relation(fields: [schoolId], references: [id])
+  teacherId String?
+  teacher   Teacher?   @relation("ClassTeacher", fields: [teacherId], references: [id])
+  students  Student[]
+  schedules Schedule[]
+}
+
+model Subject {
+  id        String     @id @default(cuid())
+  name      String
+  code      String?
+  schoolId  String
+  school    School     @relation(fields: [schoolId], references: [id])
+  schedules Schedule[]
+  grades    Grade[]
+}
+
+model Schedule {
+  id        String   @id @default(cuid())
+  day       String   // Monday, Tuesday, etc.
+  startTime String
+  endTime   String
+  classId   String
+  class     Class    @relation(fields: [classId], references: [id])
+  subjectId String
+  subject   Subject  @relation(fields: [subjectId], references: [id])
+  teacherId String
+  teacher   Teacher  @relation(fields: [teacherId], references: [id])
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+}
+
+model Grade {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id])
+  subjectId String
+  subject   Subject  @relation(fields: [subjectId], references: [id])
+  score     Float
+  semester  String
+  year      String
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model News {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  imageUrl  String?
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id         String   @id @default(cuid())
+  schoolId   String   @unique
+  school     School   @relation(fields: [schoolId], references: [id])
+  plan       String   // free, basic, premium
+  status     String   // active, expired, pending
+  startDate  DateTime @default(now())
+  endDate    DateTime
+  maxStudents Int
+  maxTeachers Int
+  storageLimit Int
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  details   String?
+  ipAddress String?
+  schoolId  String?
+  school    School?  @relation(fields: [schoolId], references: [id])
+  createdAt DateTime @default(now())
+}
